@@ -305,6 +305,21 @@
   .close__inner .v-lede { max-width: 40ch; }
   .close__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); margin-top: var(--v-6); }
   .close__tel { font-family: var(--v-font-display); font-weight: 700; font-size: var(--v-t-xl); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; color: var(--v-ink); letter-spacing: -.01em; }
+  .calc { margin-top: var(--v-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--v-4) var(--v-5); max-width: 40rem; }
+  .calc__f { display: grid; gap: .4em; }
+  .calc__f span { font-size: var(--v-t-sm); font-weight: 600; color: var(--v-ink); }
+  .calc__f input { font: inherit; font-size: var(--v-t-base); color: var(--v-ink); background: var(--v-surface); border: 1.5px solid color-mix(in oklab, var(--v-ink) 22%, transparent); border-radius: 10px; padding: .75em .9em; min-height: 48px; box-sizing: border-box; width: 100%; }
+  .calc__f input::placeholder { color: color-mix(in oklab, var(--v-ink-soft) 80%, transparent); }
+  .calc__f input:focus-visible { outline: 3px solid color-mix(in oklab, var(--v-accent) 45%, transparent); outline-offset: 1px; border-color: var(--v-accent); }
+  .calc__f input[aria-invalid="true"] { border-color: #c2410c; }
+  .calc__f--wide { grid-column: 1 / -1; }
+  .calc__ok { grid-column: 1 / -1; display: flex; gap: .6em; align-items: flex-start; font-size: var(--v-t-sm); color: var(--v-ink-soft); line-height: 1.4; }
+  .calc__ok input { width: 20px; height: 20px; margin: .1em 0 0; accent-color: var(--v-accent); flex: none; }
+  .calc__ok a { color: var(--v-accent); }
+  .v-page .calc__btn { grid-column: 1 / -1; justify-self: start; border: 0; cursor: pointer; background: var(--v-accent); color: var(--v-accent-ink); font-family: inherit; }
+  .calc__msg { grid-column: 1 / -1; font-size: var(--v-t-sm); color: var(--v-accent); font-weight: 600; min-height: 1.2em; margin: 0; }
+  .close__tel--sm { font-size: inherit; display: inline; min-height: 0; text-decoration: underline; }
+  @media (max-width: 600px) { .calc { grid-template-columns: 1fr; } .calc__btn { justify-self: stretch; } }
   .close__hint { margin-top: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 44ch; }
   .close__meta { display: grid; gap: var(--v-3); color: var(--v-ink-soft); padding-top: var(--v-2); }
   .close__meta b { color: var(--v-ink); font-weight: 600; display: block; font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; margin-bottom: .2em; }
@@ -590,11 +605,17 @@
           <div data-v-in data-v-stagger="80">
             <h2 class="v-display v-display--lg">Назовите маршрут и объём груза</h2>
             <p class="v-lede">Ответим, какая машина, сколько грузчиков, стоимость часа и время подачи. Одно сообщение – и переезд в заявке.</p>
-            <div class="close__cta">
-              <a class="v-btn" href="tel:+79000000000" data-v-magnet="0.22" data-v-rise="0">Рассчитать стоимость заказа</a>
-              <a class="close__tel" href="tel:+79000000000">+7 900 000-00-00</a>
-            </div>
-            <p class="close__hint">Удобнее фото, чем список – присылайте фото комнат, объём и машину подберём сами. Не любите писать – звоните, посчитаем по телефону.</p>
+            <form class="calc" id="zayavka" novalidate>
+              <label class="calc__f"><span>Откуда</span><input name="from" type="text" autocomplete="off" placeholder="Улица, дом или город" required></label>
+              <label class="calc__f"><span>Куда</span><input name="to" type="text" autocomplete="off" placeholder="Улица, дом или город" required></label>
+              <label class="calc__f"><span>Объём груза</span><input name="volume" type="text" autocomplete="off" placeholder="Например, 10 м³ или «пришлю фото»"></label>
+              <label class="calc__f"><span>Дата</span><input name="date" type="date"></label>
+              <label class="calc__f calc__f--wide"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></label>
+              <label class="calc__ok"><input name="agree" type="checkbox" required><span>Я даю <a href="https://irinamaster.com/soglasie" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="https://irinamaster.com/politika" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+              <button class="v-btn calc__btn" type="submit" data-v-magnet="0.22">Рассчитать стоимость заказа</button>
+              <p class="calc__msg" role="status" aria-live="polite"></p>
+            </form>
+            <p class="close__hint">Не знаете объём – напишите «пришлю фото», машину подберём сами. Не любите писать – звоните: <a class="close__tel close__tel--sm" href="tel:+79000000000">+7 900 000-00-00</a></p>
           </div>
           <div class="close__meta" data-v-in data-v-stagger="60">
             <span><b>Принимаем заявки</b>08:00 – 22:00 без выходных</span>
@@ -643,6 +664,20 @@
     document.getElementById('doroga').setAttribute('data-v-span', '1.8');
   }
   Vibe.mount(document.querySelector('.v-page'));
+
+  // Форма расчёта: в этой копии заявка никуда не уходит – только проверка полей и честное сообщение.
+  (function () {
+    var f = document.getElementById('zayavka'); if (!f) return;
+    var msg = f.querySelector('.calc__msg');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = null;
+      ['from', 'to', 'phone'].forEach(function (n) { var i = f.elements[n]; var no = !i.value.trim(); i.setAttribute('aria-invalid', no ? 'true' : 'false'); if (no && !bad) bad = i; });
+      if (bad) { msg.textContent = 'Заполните «Откуда», «Куда» и телефон'; bad.focus(); return; }
+      if (!f.elements.agree.checked) { msg.textContent = 'Отметьте согласие на обработку данных'; return; }
+      msg.textContent = 'Это пример сайта студии «Мастер» – заявка не отправляется.';
+    });
+  })();
 
   // Нижняя трасса: фура кабиной вперёд едет от «Погрузки» к «Разгрузке» вместе с прокруткой.
   (function () {
