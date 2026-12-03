@@ -716,5 +716,36 @@
     tick();
   })();
 </script>
+<style>
+/* подгонка под экран ноутбука (100%) */
+@media (min-width:981px) and (max-height:960px){
+html body #gruzy,html body #ceny,html body #razgruzka{padding-top:84px;padding-bottom:1vh}
+html body #gruzy .v-display--md,html body #ceny .v-display--md,html body #razgruzka .v-display--md,html body #gruzy .poka__head .v-display,html body #ceny .v-stack>.v-display,html body #razgruzka .v-stack>.v-display{font-size:min(40px,6vh)}
+/* что возим: два ровных экрана */
+html body #gruzy .poka__head{margin-bottom:1.6vh}
+html body #gruzy .poka__head .v-body{margin-top:1vh;max-width:100ch}
+html body #gruzy .cargo li{padding:1.4vh 0;row-gap:.5vh}
+html body #gruzy .cargo h3{font-size:min(24px,3.6vh)}
+html body #gruzy .cargo p{font-size:clamp(13px,2.2vh,16px);line-height:1.4}
+html body #gruzy .turn{margin-top:4vh;padding:2.4vh 28px}
+html body #gruzy .turn__text{font-size:min(26px,3.8vh)}
+html body #gruzy .poka__fig{margin-top:3vh;aspect-ratio:auto;height:68vh}
+/* цены */
+html body #ceny .v-stack>.v-body{margin-top:1vh;font-size:clamp(13px,2.1vh,16px);line-height:1.4;max-width:90ch}
+html body #ceny .plist{margin-top:1.4vh}
+html body #ceny .plist li{padding:1vh 0;row-gap:0}
+html body #ceny .plist .name{font-size:min(20px,3.1vh)}
+html body #ceny .plist .note{font-size:clamp(12px,1.9vh,14px);line-height:1.35;max-width:70ch}
+html body #ceny .prices__incl{margin-top:1.4vh;font-size:clamp(12px,1.9vh,14px);line-height:1.4;max-width:100ch}
+html body #ceny .prices__fig{margin-top:0;aspect-ratio:auto;height:72vh}
+/* разгрузка */
+html body #razgruzka .promise__facts li{padding:1.5vh 0}
+html body #razgruzka .promise__facts strong{font-size:min(21px,3.2vh)}
+html body #razgruzka .promise__facts span{font-size:clamp(13px,2.1vh,15px);line-height:1.4;max-width:60ch}
+/* расчёт */
+html body #raschet .close{min-height:0;padding-top:100px;padding-bottom:2vh}
+html body #raschet .close__inner{padding-bottom:3vh}
+}
+</style>
 </body>
 </html>
